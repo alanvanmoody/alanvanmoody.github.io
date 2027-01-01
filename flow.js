@@ -49,6 +49,10 @@ if(!CALM){
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||CALM)return;const id=a.hash.slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();history.replaceState(null,'',a.hash);arm();
  if(a.classList.contains('cue')){go(at(el));return}
  root.classList.add('jump');setTimeout(()=>{jumpTo(id==='reel'?0:at(el));ended=performance.now();requestAnimationFrame(()=>root.classList.remove('jump'))},110)});
+// The email button opens the visitor's mail app. Many computers have none set up, so it also copies the address and says so.
+document.querySelectorAll('a[href^="mailto:"]').forEach(m=>{const text=m.textContent;let back;m.setAttribute('aria-live','polite');m.addEventListener('click',async()=>{const to=m.href.slice(7);let ok=false;
+ try{await navigator.clipboard.writeText(to);ok=true}catch{const t=document.createElement('textarea');t.value=to;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove();m.focus({preventScroll:true})}
+ if(ok){m.textContent='Email address copied';clearTimeout(back);back=setTimeout(()=>m.textContent=text,2500)}})});
 shields.forEach(s=>s.addEventListener('click',()=>{s.classList.add('off');s.parentNode.querySelector('iframe').contentWindow?.postMessage('{"event":"command","func":"playVideo","args":""}','https://www.youtube.com')}));
 pin(document.body,()=>{const H=innerHeight,R=secs.map(s=>s.getBoundingClientRect()),past=scrollY>H*.6;root.classList.toggle('past',past);
  if(!busy){const n=stops().findIndex(s=>Math.abs(s-scrollY)<4);if(n>=0)cur=n}
