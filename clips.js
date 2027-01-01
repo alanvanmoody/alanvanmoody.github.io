@@ -30,10 +30,14 @@ calm.addEventListener('change', () => location.reload());
 
 // Viewer: opens a clip large, with sound
 const d = document.createElement('dialog'); d.className = 'viewer'; d.innerHTML = '<div class="vbox"></div><p></p><button type="button">Close</button>'; document.body.append(d);
-d.querySelector('button').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => { d.querySelector('.vbox').replaceChildren(); sync(); };
-document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; const k = b.dataset.open, v = document.createElement('video');
-  Object.assign(v, { src: `v/${k}.mp4`, poster: `v/${k}.jpg`, controls: true, playsInline: true, loop: true });
-  d.querySelector('.vbox').replaceChildren(v); d.showModal(); sync(); v.play().catch(() => {}); });
+d.querySelector('button').onclick = () => d.close(); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => { if (d.open) return; d.querySelector('.vbox').replaceChildren(); sync(); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-open],[data-photo]'); if (!b) return; const k = b.dataset.open, m = document.createElement(k ? 'video' : 'img');
+  // The window takes the shape of the clip or photo: first from its box, then from the file itself
+  const shape = r => d.style.setProperty('--r', r || 16 / 9); shape(b.closest('li')?.style.getPropertyValue('--r'));
+  if (k) { m.onloadedmetadata = () => shape(m.videoWidth / m.videoHeight); Object.assign(m, { src: `v/${k}.mp4`, poster: `v/${k}.jpg`, controls: true, playsInline: true, loop: true }); }
+  else { m.onload = () => shape(m.naturalWidth / m.naturalHeight); Object.assign(m, { src: b.dataset.photo, alt: b.querySelector('img').alt }); }
+  const box = d.querySelector('.vbox'), pre = k ? `v/${k}.jpg` : b.querySelector('img').currentSrc; // the small picture shows while the large file loads
+  box.style.background = pre ? `url("${pre}") center/contain no-repeat` : ''; box.replaceChildren(m); d.showModal(); sync(); if (k) m.play().catch(() => {}); });
 
 // YouTube players pause when they scroll away or another section covers them
 const quiet = b => b?.querySelector('iframe').contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube.com');
@@ -41,7 +45,7 @@ const away = new IntersectionObserver(es => es.forEach(e => { if (e.intersection
 document.querySelectorAll('.player').forEach(b => away.observe(b));
 
 // Sideways post rows: arrows move one screen at a time and hide at each end
-document.querySelectorAll('.feed').forEach(f => { const u = f.querySelector('ul'), [b, n] = f.querySelectorAll('.go');
+document.querySelectorAll('.feed').forEach(f => { const u = f.querySelector('.track'), [b, n] = f.querySelectorAll('.go');
   const ends = () => { b.hidden = u.scrollLeft < 8; n.hidden = u.scrollLeft > u.scrollWidth - u.clientWidth - 8; };
   for (const [x, dir] of [[b, -1], [n, 1]]) x.addEventListener('click', () => u.scrollBy({ left: dir * u.clientWidth * .85, behavior: calm.matches ? 'auto' : 'smooth' }));
   u.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends(); });
