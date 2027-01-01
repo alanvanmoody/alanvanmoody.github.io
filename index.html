@@ -164,6 +164,16 @@ main{transition:opacity .1s,filter .1s}.jump main{opacity:0;filter:blur(8px)}
 @media(hover:none) and (prefers-reduced-motion:no-preference){.past main{touch-action:pan-x pinch-zoom}}
 /* Most phones with the browser's bars showing: pages fit one screen, so one swipe is one page */
 @media(max-width:860px) and (max-height:780px){.about .me-photo{flex-basis:15svh;min-height:15svh;height:15svh;margin-bottom:12px}.about .say p{font-size:14.5px;line-height:1.42}.about .sec h2,.about h2{margin-bottom:8px}.with{margin-top:2px;gap:6px 30px}.feed{flex-basis:120px;min-height:120px;height:120px;margin-top:12px}.clips{grid-template-rows:repeat(3,minmax(110px,1fr))}}
+/* Sharp corners everywhere (Alan, 2027-01-01) */
+:root,#reel{--rad:0px;--tile:0px}.contact li:first-child a{border-radius:0}
+/* No blue outline in the grid: the chosen clips stay bright while the others go dark. A white line shows only for keyboard users. */
+.grid>.on::after{display:none}
+/* Grid clips nearly touch (Alan, 2027-01-01) */
+.grid{gap:4px}@media(max-width:860px){.grid{gap:3px}}
+/* Menu: always as bright as the name. A thin white line draws in under a link on hover, and stays under the page you are on. */
+nav div{gap:clamp(24px,2.6vw,40px)}nav div a,.past nav div a{position:relative;opacity:1;color:#fff;font-size:20px;font-weight:500;letter-spacing:-.011em}
+nav div a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.2,.7,.2,1)}.past nav div a.now::after,nav div a:focus-visible::after{transform:none}@media(hover:hover){nav div a:hover::after{transform:none}}
+@media(max-width:860px){nav div{gap:20px}nav div a,.past nav div a{font-size:17px}}@media(prefers-reduced-motion:reduce){nav div a::after{transition:none}}
 </style><script>document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI)&&/^(frame|child|default)-src/.test(e.effectiveDirective))document.documentElement.classList.add('noyt')})</script></head><body>
 <div class="glow" aria-hidden="true"><i></i></div><div class="marks" role="navigation" aria-label="Pages"><a href="#work" aria-label="All clips" title="All clips"></a><a href="#watch" aria-label="Reel" title="Reel"></a><a href="#about" aria-label="About" title="About"></a><a href="#automotive" aria-label="Automotive" title="Automotive"></a><a href="#concerts" aria-label="Concerts/Events" title="Concerts/Events"></a><a href="#motion" aria-label="Motion/VFX" title="Motion/VFX"></a><a href="#contact" aria-label="Contact" title="Contact"></a></div><nav aria-label="Main"><a class="me" href="#reel">Alan Moody</a><div><a href="#watch">Reel</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 <main>
