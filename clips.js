@@ -1,4 +1,4 @@
-// Clips: v/<name>-s.mp4 is the small silent loop, v/<name>.mp4 the large one with sound, v/<name>.jpg the poster.
+// Clips: v/<name>-s.mp4 is the small silent loop, v/<name>.mp4 the full video with sound, v/<name>-l.mp4 a large loop, v/<name>.jpg the poster.
 {
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(hover: none)');
 const vids = [...document.querySelectorAll('video')], shown = new Set(), over = new Set(), hid = new Set();
