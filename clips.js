@@ -18,7 +18,7 @@ const load = v => { if (!v.src && v.dataset.src) { v.preload = 'auto'; v.src = v
 const grid = [...document.querySelectorAll('#grid video[data-src]')], hero = document.querySelector('video[data-reel]');
 const early = () => grid.forEach(load); hero.readyState > 3 ? early() : hero.addEventListener('canplay', early, { once: true }); addEventListener('scroll', early, { once: true, passive: true });
 const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: '120% 0px' });
-document.querySelectorAll('#cards video[data-src]').forEach(v => near.observe(v));
+document.querySelectorAll('#flow video[data-src]').forEach(v => near.observe(v));
 
 // The flicker: every grid loop restarts once per cycle, each a beat after another, so the whole grid
 // cuts back in a quick ripple. One shared clock keeps them together however long the page is open.
@@ -46,7 +46,7 @@ document.querySelectorAll('.player').forEach(b => away.observe(b));
 
 // Sideways post rows: arrows move one screen at a time and hide at each end
 document.querySelectorAll('.feed').forEach(f => { const u = f.querySelector('.track'), [b, n] = f.querySelectorAll('.go');
-  const ends = () => { b.hidden = u.scrollLeft < 8; n.hidden = u.scrollLeft > u.scrollWidth - u.clientWidth - 8; };
+  const ends = () => { b.disabled = u.scrollLeft < 8; n.disabled = u.scrollLeft > u.scrollWidth - u.clientWidth - 8; };
   for (const [x, dir] of [[b, -1], [n, 1]]) x.addEventListener('click', () => u.scrollBy({ left: dir * u.clientWidth * .85, behavior: calm.matches ? 'auto' : 'smooth' }));
   u.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends(); });
 
