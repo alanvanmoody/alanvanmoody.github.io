@@ -40,6 +40,12 @@ const quiet = b => b?.querySelector('iframe').contentWindow?.postMessage('{"even
 const away = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio < .4 && !document.fullscreenElement) quiet(e.target); }), { threshold: .4 });
 document.querySelectorAll('.player').forEach(b => away.observe(b));
 
+// Sideways post rows: arrows move one screen at a time and hide at each end
+document.querySelectorAll('.feed').forEach(f => { const u = f.querySelector('ul'), [b, n] = f.querySelectorAll('.go');
+  const ends = () => { b.hidden = u.scrollLeft < 8; n.hidden = u.scrollLeft > u.scrollWidth - u.clientWidth - 8; };
+  for (const [x, dir] of [[b, -1], [n, 1]]) x.addEventListener('click', () => u.scrollBy({ left: dir * u.clientWidth * .85, behavior: calm.matches ? 'auto' : 'smooth' }));
+  u.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends(); });
+
 // Scroll progress, read once per frame: fn(p) with p from 0 to 1 while the element is pinned
 window.CALM = calm.matches;
 const pins = []; let due = false; const run = () => { due = false; for (const [el, fn] of pins) { const r = el.getBoundingClientRect(), len = r.height - innerHeight; fn(Math.min(1, Math.max(0, len > 0 ? -r.top / len : 0)), r); } };
