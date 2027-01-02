@@ -22,7 +22,7 @@ document.querySelectorAll('#flow video[data-src]').forEach(v => near.observe(v))
 
 // The flicker: every grid loop restarts once per cycle, each a beat after another, so the whole grid
 // cuts back in a quick ripple. One shared clock keeps them together however long the page is open.
-const CYCLE = 5850, RIPPLE = 720, order = [4, 0, 6, 2, 7, 3, 1, 5];
+const CYCLE = 5850, RIPPLE = 720, order = [0, 3.5, 7];
 const began = performance.now(), turn = grid.map(() => 0);
 if (!calm.matches) (function beat() { requestAnimationFrame(beat); const t = performance.now() - began; grid.forEach((v, i) => { const n = Math.floor((t - order[i] * RIPPLE / 7) / CYCLE); if (n > turn[i]) { turn[i] = n; if (!v.paused) v.currentTime = 0; } }); })();
 
